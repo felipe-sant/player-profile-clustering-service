@@ -9,6 +9,7 @@
     "build": "tsc -p tsconfig.json --outDir out",
     "dev": "nodemon --watch src --ext ts --exec \"ts-node src/index.ts\"",
     "lint": "eslint . --ext .ts",
+    "test": "ts-node test.ts",
     "create-image": "docker build -t image .",
     "create-container": "docker run -d --name container -p 3001:3000 image"
   },
@@ -33,6 +34,7 @@
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "onnxruntime-node": "^1.24.3"
   }
 }
