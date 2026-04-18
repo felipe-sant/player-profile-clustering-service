@@ -1,11 +1,15 @@
 type PlayerMetricsInput = {
-    distance: number;
-    highIntensityRunning: number;
-    sprintDistance: number;
-    topSpeed: number;
+    distanceM: number;
+    highIntensityRunningM: number;
+    highIntensityEvents: number;
+    sprintDistanceM: number;
+    numberOfSprints: number;
+    topSpeedKph: number;
+    avgSpeedKph: number;
     accelerations: number;
     decelerations: number;
-    metresPerMinute: number;
-}
+    metresPerMinuteM: number;
+    workloadIntensity: number;
+};
 
 export default PlayerMetricsInput

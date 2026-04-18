@@ -9,6 +9,7 @@
         "package-lock.json": true,
         "package.json": false,
         "tsconfig.json": true,
+        "out/": true,
         "LICENSE": true,
     }
 }
