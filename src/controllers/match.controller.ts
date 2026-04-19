@@ -15,7 +15,7 @@ class MatchController {
             const modelResult = await this.modelService.predict(match)
             const result = this.modelService.interpretResult(modelResult)
 
-            res.status(200).json({ result: result })
+            res.status(200).json(result)
         } catch (error: unknown) {
             console.error("Error:", error)
             res.sendStatus(500)

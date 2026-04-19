@@ -1,5 +1,5 @@
 import { Router } from "express"
-import MatchController from "../controllers/match.controller"
+import MatchController from "../controllers/Match.controller"
 
 class MatchRoutes {
     private matchController: MatchController = new MatchController()

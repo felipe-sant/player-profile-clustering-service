@@ -18,13 +18,14 @@ class ModelService {
     }
 
     private scaler: ScalerParams
+    private session: ort.InferenceSession | null = null
 
     constructor() {
         this.scaler = JSON.parse(fs.readFileSync(path.resolve(this.scalerPath), 'utf-8'))
     }
 
     public async predict(playerMetrics: PlayerMetricsInput): Promise<ModelResult> {
-        const session = await ort.InferenceSession.create(this.modelPath)
+        const session = await this.getSession()
 
         const explosividade = this.calculateExplosividade(
             playerMetrics.sprintDistanceM,
@@ -87,6 +88,13 @@ class ModelService {
     private calculateExplosividade(sprintDistance: number, distance: number, topSpeed: number): number {
         if (distance === 0) return 0
         return (sprintDistance / distance) * topSpeed
+    }
+
+    private async getSession(): Promise<ort.InferenceSession> {
+        if (!this.session) {
+            this.session = await ort.InferenceSession.create(this.modelPath)
+        }
+        return this.session
     }
 }
 
